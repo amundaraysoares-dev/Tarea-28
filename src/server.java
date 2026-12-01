@@ -20,7 +20,7 @@ public class server {
 
 
             Random aleatorio = new Random();
-            int num = aleatorio.nextInt(10) + 1;
+            int num = aleatorio.nextInt(100) + 1;
             int intentos = 0;
 
             while (true) {
@@ -32,6 +32,7 @@ public class server {
                 }
                 if (resultado.trim().equalsIgnoreCase("ADIOS")) {
                     mensage.println("OK Hasta luego");
+                    break;
                 }
                 intentos++;
                 int numero;
@@ -63,17 +64,9 @@ public class server {
 
 
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            System.out.println("Error de conexión con el cliente: " + e.getMessage());
         }
     }
-
-
-
-
-
-
-
-
 
 
 
